@@ -2,7 +2,7 @@
 
 在 Mac 上，边说边做。听清第一步，OpenGenie 就开始操作。你可以接着说下一步、指着屏幕补充要求，或按 <kbd>Esc</kbd> 叫停。
 
-由 [Tank (@tankgit)](https://github.com/tankgit) 个人开发。实时对话使用面壁智能（ModelBest）的 [MiniCPM-o 5.5](https://huggingface.co/openbmb/MiniCPM-o-5_5)。
+由 [Tank (@tankgit)](https://github.com/tankgit) 个人开发。
 
 ## 看它操作 Mac
 
