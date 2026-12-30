@@ -16,12 +16,12 @@
 
 <p align="center"><a href="https://tankgit.github.io/OpenGenie/">官网</a> · <a href="https://github.com/tankgit/OpenGenie/releases/download/v1.0.0/OpenGenie-1.0.0.dmg">下载 macOS 版</a> · <a href="#快速开始">快速开始</a> · <a href="#功能清单">功能清单</a> · <a href="#演示">演示</a> · <a href="docs/Setup.md">模型配置</a></p>
 
+**《就一个小要求》 · 01:00**　打开声音，数数我说了几次「然后」。
+
+https://github.com/user-attachments/assets/f77128be-61ec-49df-b178-0ebffbf831c7
+
 > [!IMPORTANT]
-> **实时语音目前仅适配面壁智能的 [MiniCPM-o 5.5](https://huggingface.co/openbmb/MiniCPM-o-5_5)。** 打字操作电脑只需配置后台规划模型，支持 OpenAI Responses、Chat Completions 和 Anthropic Messages。
-
-[![边说边做 · 00:46](docs/demos/voice.webp)](docs/demos/voice.md)
-
-[**边说边做 · 00:46**](docs/demos/voice.md)　你还在说怎么处理图片，OpenGenie 已经把算式和结果 19 记进了备忘录。接着，它在访达里找到图片，读出图上的字，写诗，再画成简笔画。
+> **实时语音目前仅适配 [MiniCPM-o 5.5](https://huggingface.co/openbmb/MiniCPM-o-5_5)。** 打字操作电脑只需配置后台规划模型，支持 OpenAI Responses、Chat Completions 和 Anthropic Messages。
 
 ## 快速开始
 
@@ -48,7 +48,11 @@
 
 ## 演示
 
-[开头的 46 秒实录](docs/demos/voice.md)和下面两段都保留了 Mac 上的实际操作速度。打开声音，对照用户说话和助手动手的时间。点击封面即可进入播放页。
+下面三段 Mac 实录保留了原声和实际操作速度。点击封面，看看我还在说下一步时，OpenGenie 已经做了什么。
+
+[![边说边做 · 00:46](docs/demos/voice.webp)](docs/demos/voice.md)
+
+[**边说边做 · 00:46**](docs/demos/voice.md)　你还在说怎么处理图片，OpenGenie 已经把算式和结果 19 记进了备忘录。接着，它在访达里找到图片，读出图上的字，写诗，再画成简笔画。
 
 <table>
 <tr>

@@ -16,12 +16,12 @@ Start a task out loud. Keep talking while OpenGenie works, or point to the next 
 
 <p align="center"><a href="https://tankgit.github.io/OpenGenie/">Website</a> · <a href="https://github.com/tankgit/OpenGenie/releases/download/v1.0.0/OpenGenie-1.0.0.dmg">Download for Mac</a> · <a href="#quickstart">Quickstart</a> · <a href="#features">Features</a> · <a href="#demos">Demos</a> · <a href="docs/Setup.en.md">Model setup</a></p>
 
+**Just One Little Thing · 01:00**　How many times can you say “and then” in one request? [English subtitles (.srt)](docs/demos/en/trailer.srt)
+
+https://github.com/user-attachments/assets/f77128be-61ec-49df-b178-0ebffbf831c7
+
 > [!IMPORTANT]
-> **Real-time voice currently supports only [MiniCPM-o 5.5](https://huggingface.co/openbmb/MiniCPM-o-5_5) by ModelBest.** You can start with typed commands using a separate planner via OpenAI Responses, Chat Completions or Anthropic Messages.
-
-[![Talk and act · 00:46](docs/demos/en/voice.webp)](docs/demos/en/voice.md)
-
-[**Talk and act · 00:46**](docs/demos/en/voice.md)　While the speaker is still describing an image, OpenGenie saves the calculation and the result, 19, in Notes. Then it finds the image, reads the words on it and sketches the scene.
+> **Real-time voice currently supports only [MiniCPM-o 5.5](https://huggingface.co/openbmb/MiniCPM-o-5_5).** You can start with typed commands using a separate planner via OpenAI Responses, Chat Completions or Anthropic Messages.
 
 ## Quickstart
 
@@ -48,7 +48,11 @@ Start a task out loud. Keep talking while OpenGenie works, or point to the next 
 
 ## Demos
 
-The [46-second lead demo](docs/demos/en/voice.md) and the two recordings below show real Mac sessions at their original speed. Turn on sound for the Mandarin instructions. Click any cover to open its video page.
+These three Mac recordings play at their original speed. Click a cover and turn on the sound to hear the Mandarin instructions as OpenGenie works.
+
+[![Talk and act · 00:46](docs/demos/en/voice.webp)](docs/demos/en/voice.md)
+
+[**Talk and act · 00:46**](docs/demos/en/voice.md)　While the speaker is still describing an image, OpenGenie saves the calculation and the result, 19, in Notes. Then it finds the image, reads the words on it and sketches the scene.
 
 <table>
 <tr>

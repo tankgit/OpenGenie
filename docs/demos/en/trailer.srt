@@ -1,0 +1,108 @@
+1
+00:00:01,000 --> 00:00:02,500
+“Just one little thing.”
+“Sure!”
+
+2
+00:00:02,570 --> 00:00:04,300
+Open Calculator for me.
+
+3
+00:00:04,300 --> 00:00:07,740
+Then work out 5 × 4 − 2 + 1.
+
+4
+00:00:07,740 --> 00:00:10,350
+Then save the result in Notes.
+
+5
+00:00:10,350 --> 00:00:13,230
+Then open Pictures in Finder
+
+6
+00:00:13,230 --> 00:00:14,780
+and find an image.
+
+7
+00:00:14,780 --> 00:00:17,960
+Turn the text in that image into a poem
+
+8
+00:00:17,960 --> 00:00:19,290
+and put it on a card.
+
+9
+00:00:19,290 --> 00:00:22,240
+Then make a line drawing of the image
+
+10
+00:00:22,240 --> 00:00:23,520
+and put that on a card, too.
+
+11
+00:00:23,800 --> 00:00:25,950
+“One?”
+
+12
+00:00:26,100 --> 00:00:27,680
+“Give me work to do
+and I’ll do your job.”
+
+13
+00:00:27,680 --> 00:00:29,450
+The original. A poem. A sketch.
+
+14
+00:00:29,650 --> 00:00:31,480
+Hard to explain? Just point.
+
+15
+00:00:31,720 --> 00:00:33,240
+These passages I selected…
+
+16
+00:00:33,240 --> 00:00:35,880
+Can you give me the gist?
+
+17
+00:00:36,200 --> 00:00:37,000
+OK.
+
+18
+00:00:37,000 --> 00:00:38,920
+Now translate both passages
+
+19
+00:00:38,920 --> 00:00:40,280
+and save them in Notes.
+
+20
+00:00:40,670 --> 00:00:44,400
+Find the paper, summarize it
+and attach the PDF.
+
+21
+00:00:44,650 --> 00:00:46,980
+Check an item off. The progress bar updates.
+
+22
+00:00:47,040 --> 00:00:48,980
+“Want the originals?”
+“Yes!”
+
+23
+00:00:49,060 --> 00:00:50,460
+Hang on. Coffee break.
+
+24
+00:00:50,630 --> 00:00:52,430
+This one comes in seven colors.
+
+25
+00:00:52,980 --> 00:00:56,180
+Paint an ocean with code.
+
+26
+00:00:57,270 --> 00:00:59,860
+OpenGenie for Mac
+Go ahead. Keep talking.
