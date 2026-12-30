@@ -505,38 +505,48 @@
     const y = d.getFullYear(), now = new Date().getFullYear();
     return `${y !== now ? y + ' 年 ' : ''}${d.getMonth() + 1} 月 ${d.getDate()} 日发布`;
   }
+  // Verified release snapshot for visitors sharing a rate-limited GitHub API address.
+  const published = {
+    tag_name: 'v1.0.0', published_at: '2026-12-30T09:57:39Z',
+    assets: [{name: 'OpenGenie-1.0.0.dmg', state: 'uploaded', size: 43333317,
+      digest: 'sha256:406d140e2e4710059dfebde594938978c01e66ad422116046a077bca25e858f8'}]
+  };
+  function displayRelease(release, source) {
+    const version = /^v?(\d+\.\d+\.\d+)$/.exec(release.tag_name)?.[1];
+    const asset = release.assets?.find(a => a.name === `OpenGenie-${version}.dmg` && a.state === 'uploaded');
+    if (!version || !asset || release.draft || release.prerelease) return false;
+    $$('[data-ver]').forEach(el => { el.textContent = version; el.hidden = false; });
+    $('[data-size]').textContent = asset.size ? fmtSize(asset.size) : '';
+    $('[data-date]').textContent = fmtDate(release.published_at);
+    $('[data-notes]').textContent = release.body || '';
+    $('.notes-box').hidden = !release.body;
+    if (/^sha256:[a-f0-9]{64}$/.test(asset.digest)) {
+      $('[data-sha]').textContent = asset.digest.slice(7);
+      $('.dl-sha').hidden = false;
+    }
+    $$('.dl-link').forEach(a => {
+      a.href = `https://github.com/tankgit/OpenGenie/releases/tag/${release.tag_name}`;
+      $('.btn-label', a).textContent = `下载 macOS 版 ${version} ↗`;
+    });
+    card.dataset.source = source;
+    card.dataset.state = 'ready';
+    return true;
+  }
   async function loadLatest() {
     try {
       const res = await fetch(RELEASE_API, {credentials: 'omit', signal: AbortSignal.timeout(6000)});
-      if (res.status === 404) throw Object.assign(new Error(), {empty:true});
-      if (!res.ok) throw new Error();
-      const release = await res.json();
-      const version = /^v?(\d+\.\d+\.\d+)$/.exec(release.tag_name)?.[1];
-      const asset = release.assets?.find(a => a.name === `OpenGenie-${version}.dmg` && a.state === 'uploaded');
-      if (!version || !asset || release.draft || release.prerelease) throw Object.assign(new Error(), {empty:true});
-      $$('[data-ver]').forEach(el => { el.textContent = version; el.hidden = false; });
-      $('[data-size]').textContent = asset.size ? fmtSize(asset.size) : '';
-      $('[data-date]').textContent = fmtDate(release.published_at);
-      $('[data-notes]').textContent = release.body || '';
-      $('.notes-box').hidden = !release.body;
-      if (/^sha256:[a-f0-9]{64}$/.test(asset.digest)) {
-        $('[data-sha]').textContent = asset.digest.slice(7);
-        $('.dl-sha').hidden = false;
-      }
-      $$('.dl-link').forEach(a => {
-        a.href = `https://github.com/tankgit/OpenGenie/releases/tag/${release.tag_name}`;
-        $('.btn-label', a).textContent = `下载 macOS 版 ${version} ↗`;
-      });
-      card.dataset.state = 'ready';
-    } catch (err) {
-      card.dataset.state = 'fallback';
-      $('.dl-err').textContent = err.empty ? '首个 macOS 安装包尚未发布。可在 GitHub 查看源码和构建说明。' : '请直接在 GitHub Releases 查看安装包。';
-      if (err.empty) {
-        const hero = $('.hero .dl-link');
-        hero.href = 'https://github.com/tankgit/OpenGenie';
-        $('.btn-label', hero).textContent = '查看源码 ↗';
-      }
+      if (res.ok && displayRelease(await res.json(), 'api')) return;
+      // If the release was withdrawn, never advertise the saved DMG.
+      if (!res.ok && res.status !== 404) throw new Error();
+    } catch {
+      displayRelease(published, 'snapshot');
+      return;
     }
+    card.dataset.state = 'fallback';
+    $('.dl-err').textContent = '当前没有可用的 macOS 安装包。可在 GitHub 查看源码和构建说明。';
+    const hero = $('.hero .dl-link');
+    hero.href = 'https://github.com/tankgit/OpenGenie';
+    $('.btn-label', hero).textContent = '查看源码 ↗';
   }
   loadLatest();
   $('[data-copy]').addEventListener('click', async (e) => {

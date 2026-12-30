@@ -10,7 +10,7 @@
 git archive --format=zip -o OpenGenie-site.zip HEAD:site assets index.html
 ```
 
-主页和 App 读取 `tankgit/OpenGenie` 的最新正式 Release。无版本时主页仍提供源码入口。请使用 `vX.Y.Z` 标签，上传同版本的 `OpenGenie-X.Y.Z.dmg`。App 只接受这个仓库的安装包，要求 GitHub 返回 SHA-256 摘要，安装前检查签名。不同开发团队的正式版本无法原地自动更新。
+主页和 App 读取 `tankgit/OpenGenie` 的最新正式 Release。主页遇到网络故障或 GitHub API 限流时会显示上次核实过的版本。发布新版本后，核对 GitHub 返回的文件大小、发布时间和 SHA-256，再更新 `site/assets/js/site.js` 的 `published` 及 `site/index.html` 的脚本版本参数。没有正式版或返回 404 时主页提供源码入口。请使用 `vX.Y.Z` 标签，上传同版本的 `OpenGenie-X.Y.Z.dmg`。App 只接受这个仓库的安装包，要求 GitHub 返回 SHA-256 摘要，安装前检查签名。不同开发团队的正式版本无法原地自动更新。
 
 ## 本地验证
 
