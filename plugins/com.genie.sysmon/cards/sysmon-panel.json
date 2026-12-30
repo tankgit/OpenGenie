@@ -1,0 +1,67 @@
+{
+  "kind": "panel",
+  "title": "系统状态",
+  "sigil": "spark",
+  "dock": "stay",
+  "chips": false,
+  "services": [
+    "sysmon-stats"
+  ],
+  "sources": {
+    "sys": {
+      "url": "svc://sysmon-stats/stats",
+      "every": "{{$every}}"
+    }
+  },
+  "blocks": [
+    {
+      "type": "columns",
+      "blocks": [
+        {
+          "type": "metric",
+          "label": "CPU",
+          "value": "{{sys.cpu}}"
+        },
+        {
+          "type": "metric",
+          "label": "内存",
+          "value": "{{sys.mem}}"
+        },
+        {
+          "type": "metric",
+          "label": "磁盘",
+          "value": "{{sys.disk}}"
+        }
+      ]
+    },
+    {
+      "type": "kv",
+      "items": [
+        [
+          "电量",
+          "{{sys.battery}}"
+        ],
+        [
+          "内存",
+          "{{sys.mem_text}}"
+        ],
+        [
+          "磁盘",
+          "{{sys.disk_text}}"
+        ],
+        [
+          "负载",
+          "{{sys.load}}"
+        ],
+        [
+          "已开机",
+          "{{sys.uptime}}"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "md": "更新于 {{sys.at}} · 每 {{$every}} 秒"
+    }
+  ]
+}

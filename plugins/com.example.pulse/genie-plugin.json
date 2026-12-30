@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "com.example.pulse",
+  "namespace": "pulse",
+  "name": "任务脉搏（示例）",
+  "version": "1.0.0",
+  "description": "示例代码插件：记下 Genie 每个任务做完的结果，随时能问「今天做了多少」，每天傍晚给一句小结。",
+  "author": {
+    "name": "OpenGenie"
+  },
+  "license": "MIT",
+  "sigil": "spark",
+  "genie": ">=0.4.0",
+  "runtime": {
+    "entry": "main.py",
+    "timeout": 10
+  },
+  "permissions": [
+    "tools",
+    "exec:python",
+    "cards",
+    "settings",
+    "automations",
+    "notify",
+    "events:tasks"
+  ],
+  "contributes": {
+    "tools": [
+      {
+        "name": "pulse_stats",
+        "description": "看 Genie 最近几天做完了多少任务、失败了几个、最后一个任务是什么（任务脉搏插件记录的）。用户问「今天做了多少事」时用；show=true 时同时把结果放到桌面卡片上。",
+        "kind": "python",
+        "risk": "L0",
+        "category": "任务脉搏",
+        "params": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "type": "integer",
+              "description": "看最近几天（1–14，默认 1 = 今天）"
+            },
+            "show": {
+              "type": "boolean",
+              "description": "同时在桌面上显示一张任务脉搏卡片"
+            }
+          }
+        }
+      }
+    ],
+    "settings": [
+      {
+        "key": "announce",
+        "label": "每天小结时说出来",
+        "type": "bool",
+        "default": false,
+        "description": "关着时小结只记在插件里（问 pulse_stats 能看到）；开了会经 Genie 的通知说一句（静默模式下只记不说）"
+      },
+      {
+        "key": "summary_at",
+        "label": "每日小结时间",
+        "type": "string",
+        "default": "18:00",
+        "description": "HH:MM，本机时间"
+      }
+    ],
+    "events": [
+      "task.finished",
+      "schedule"
+    ],
+    "automations": [
+      {
+        "id": "daily",
+        "title": "每日任务小结",
+        "every": "day",
+        "at": "{{settings.summary_at}}",
+        "condition": {
+          "skip_if": [
+            "meeting"
+          ]
+        }
+      }
+    ]
+  }
+}

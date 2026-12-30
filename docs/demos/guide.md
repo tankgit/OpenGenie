@@ -1,4 +1,4 @@
-[← 返回演示首页](../../README.md)　·　[下一段　边说边做 →](voice.md)
+[← 返回演示首页](../../README.zh-CN.md#演示) · [English](en/guide.md)　·　[下一段　边说边做 →](voice.md)
 
 # 设置指南　01:08
 

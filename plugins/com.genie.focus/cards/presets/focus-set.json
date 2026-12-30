@@ -1,0 +1,27 @@
+{
+  "kind": "collection",
+  "title": "专注套装",
+  "cards": [
+    {
+      "key": "timer",
+      "title": "番茄钟",
+      "template": "focus-timer",
+      "slots": {
+        "minutes": 25
+      },
+      "pinned": true,
+      "size": {
+        "width": 300
+      }
+    },
+    {
+      "key": "today",
+      "title": "今日清单",
+      "template": "today",
+      "pinned": true,
+      "size": {
+        "width": 320
+      }
+    }
+  ]
+}

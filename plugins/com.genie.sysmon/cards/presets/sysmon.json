@@ -1,0 +1,11 @@
+{
+  "title": "系统状态",
+  "template": "sysmon-panel",
+  "slots": {
+    "every": 5
+  },
+  "pinned": true,
+  "size": {
+    "width": 340
+  }
+}

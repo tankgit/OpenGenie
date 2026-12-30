@@ -1,0 +1,73 @@
+// Execute in the standalone settings.html fixture. No real keys or network.
+const check = (ok, what) => { if (!ok) throw new Error(what); };
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+for (let i = 0; i < 80 && !S.loaded; i++) await sleep(50);
+check(S.loaded, 'settings boot');
+Settings.go('front');
+const q = key => document.querySelector(`[data-key="${key}"]`);
+const key = q('front.api_key'), url = q('front.url');
+const card = key.closest('.card'), status = card.querySelector('[role=status]');
+const test = card.querySelector('.card-ft button');
+const result = test.nextElementSibling;
+const saved = [], tested = [];
+const original = Mock.call;
+Mock.call = async (name, params) => {
+  if (name === 'settings.set') saved.push(params.values);
+  if (name === 'settings.test') tested.push({values: params.values, masked: key.placeholder});
+  return original(name, params);
+};
+function input(field, value) {
+  field.focus();
+  check(field === document.activeElement, 'focused');
+  field.value = value;
+  field.dispatchEvent(new Event('input', {bubbles:true}));
+  field.dispatchEvent(new Event('change', {bubbles:true}));
+}
+input(url, 'wss://example.invalid/e/fixture/v1/realtime');
+Settings.commitModelField();
+await sleep(180);
+check(saved[0]['front.url'] === url.value, 'url saved');
+input(key, 'mock-1234');
+Settings.commitModelField();
+check(key !== document.activeElement,'close commits focused field');
+await sleep(180);
+check(saved.at(-1)['front.api_key'] === 'mock-1234' && !key.value && key.placeholder.includes('1234'), 'masked readback');
+test.click();
+await sleep(80);
+input(key, 'mock-5678');
+key.dispatchEvent(new KeyboardEvent('keydown',{key:'s',metaKey:true,bubbles:true}));
+await sleep(900);
+check(key !== document.activeElement && saved.at(-1)['front.api_key'] === 'mock-5678', 'command-S');
+check(!result.textContent, 'old test cannot mark a changed key valid');
+input(key, 'fixture-three-9012');
+test.click();
+await sleep(1050);
+check(result.classList.contains('ok') && !tested.at(-1).values && tested.at(-1).masked.includes('9012'),
+      'immediate test waits for new saved key and never resends mask');
+Settings.event('core', {connected:true,status:{...S.core.status,front:{state:'error', detail:'unknown_pool'}}});
+check(status.textContent.includes('unknown_pool') && !result.textContent,'failed session invalidates success');
+Settings.event('core', {connected:true,status:{...S.core.status,front:{state:'live'}}});
+check(status.textContent.includes('在线') && !status.textContent.includes('unknown_pool'),'recovered state');
+Settings.go('brain');
+const brain = q('brain.base_url').closest('.card');
+const selectProtocol = value => {
+  const select = brain.querySelector('select');
+  select.value = value;
+  select.dispatchEvent(new Event('change', {bubbles:true}));
+};
+selectProtocol('responses');
+await voiceWrite;
+check(saved.at(-1)['brain.protocol'] === 'responses' && brain.innerText.includes('/v1/responses'), 'Responses protocol and endpoint');
+selectProtocol('openai');
+await voiceWrite;
+check(saved.at(-1)['brain.protocol'] === 'openai' && brain.innerText.includes('/v1/chat/completions'), 'OpenAI protocol and endpoint');
+check(!brain.innerText.includes('深思'), 'no Anthropic thinking settings for OpenAI');
+const verify = brain.querySelector('.card-ft button');
+verify.click();
+await sleep(1000);
+check(verify.nextElementSibling.classList.contains('ok') && !tested.at(-1).values, 'use saved protocol and key');
+selectProtocol('anthropic');
+await voiceWrite;
+check(brain.innerText.includes('/v1/messages') && brain.innerText.includes('深思'), 'Anthropic state restored');
+check(!verify.nextElementSibling.textContent, 'testing one protocol cannot verify the other');
+return 'PASS: WebKit settings, masked save, close, command-S, test result invalidation, recovery and brain protocol';

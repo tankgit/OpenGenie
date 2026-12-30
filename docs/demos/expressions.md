@@ -1,4 +1,4 @@
-[← 返回演示首页](../../README.md)　·　[下一段　个性配色 →](themes.md)
+[← 返回演示首页](../../README.zh-CN.md#演示) · [English](en/expressions.md)　·　[下一段　个性配色 →](themes.md)
 
 # 表情与动作　00:20
 

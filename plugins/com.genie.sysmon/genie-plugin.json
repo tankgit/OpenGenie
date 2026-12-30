@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "com.genie.sysmon",
+  "namespace": "sysmon",
+  "name": "系统状态",
+  "version": "1.0.0",
+  "description": "一张实时更新的系统状态卡片：CPU、内存、磁盘、电量。数据来自插件自带的本地小服务（只在这台 Mac 上，第一次运行前会问你）。",
+  "author": {
+    "name": "OpenGenie"
+  },
+  "license": "MIT",
+  "sigil": "spark",
+  "genie": ">=0.4.0",
+  "defaultEnabled": true,
+  "permissions": [
+    "tools",
+    "front",
+    "cards",
+    "services"
+  ],
+  "contributes": {
+    "services": [
+      {
+        "name": "stats",
+        "title": "系统状态数据",
+        "cmd": "\"${GENIE_PYTHON:-python3}\" server.py",
+        "health": "/health",
+        "files": "services/stats"
+      }
+    ],
+    "cards": [
+      {
+        "id": "sysmon-panel",
+        "title": "系统状态",
+        "description": "CPU / 内存 / 磁盘 / 电量，几秒更新一次",
+        "sigil": "spark",
+        "file": "cards/sysmon-panel.json",
+        "slots": {
+          "every": {
+            "type": "integer",
+            "title": "刷新间隔（秒）",
+            "default": 5,
+            "min": 2,
+            "max": 600
+          }
+        }
+      }
+    ],
+    "cardSets": [
+      {
+        "id": "sysmon",
+        "title": "系统状态",
+        "description": "一张常驻的系统状态卡片",
+        "file": "cards/presets/sysmon.json"
+      }
+    ],
+    "tools": [
+      {
+        "name": "sysmon_show",
+        "kind": "card",
+        "card": "sysmon-panel",
+        "description": "在桌面上显示一张实时更新的系统状态卡片（CPU、内存、磁盘、电量）。用户问电脑卡不卡、内存 / 电量还剩多少、想看系统状态时用它。",
+        "scopes": [
+          "brain",
+          "front"
+        ],
+        "risk": "L0",
+        "category": "系统"
+      }
+    ]
+  }
+}

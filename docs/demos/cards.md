@@ -1,4 +1,4 @@
-[← 返回演示首页](../../README.md)　·　[下一段　连接其他 AI 与服务 →](connector.md)
+[← 返回演示首页](../../README.zh-CN.md#演示) · [English](en/cards.md)　·　[下一段　连接其他 AI 与服务 →](connector.md)
 
 # 桌面卡片　00:10
 

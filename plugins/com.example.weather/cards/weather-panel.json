@@ -1,0 +1,15 @@
+{
+  "kind": "panel",
+  "title": "{{$city}} · 天气",
+  "sigil": "spark",
+  "tone": "neutral",
+  "dock": "stay",
+  "blocks": [
+    {"type": "metric", "label": "城市", "value": "{{$city}}"},
+    {"type": "text", "md": "未来 {{$days}} 天的天气概览。点「刷新」用天气插件重新查一次。"},
+    {"type": "actions", "inline": true, "items": [
+      {"label": "刷新", "tool": "weather_now", "args": {"city": "{{$city}}"}},
+      {"label": "详细预报", "say": "看看{{$city}}未来几天的天气"}
+    ]}
+  ]
+}

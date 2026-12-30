@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src data:; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genie · 调试台</title>
+<link rel="stylesheet" href="debug.css">
+<script src="debug-timeline.js" defer></script>
+<script src="debug-flow.js" defer></script>
+<script src="debug.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#203d39"/><path d="M5 17h5l3-10 5 18 3-11 2 3h4" stroke="#72e0bf" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <h1>调试台</h1>
+  </div>
+  <span id="state">等待连接</span>
+  <div class="models"><div id="front">前台　—</div><div id="brain">后台　—</div></div>
+  <span id="mode"></span>
+  <div class="actions">
+    <button id="audio-toggle" aria-pressed="true" title="录制麦克风、O5 原始语音和实际送到 App 的播放音频">音频：开</button>
+    <button id="record">暂停采集</button>
+    <button id="export-zip" title="打包本次采集的全部事件、截图与 WAV 音频，包含时间轴已移出的记录">导出完整包 ZIP</button>
+    <button id="export" title="导出当前保留的日志，含内嵌媒体">导出 JSON</button>
+    <button id="import" title="直接打开 ZIP 调试包或 JSON 日志">导入 ZIP / JSON</button>
+    <button id="clear">清空</button>
+  </div>
+</header>
+
+<section class="metrics">
+  <div title="最近一轮，从检测到句末或提交文字，到收到首个语音或文字片段。早于句末时留空。"><label>前台首片段</label><b id="first">—</b><small>ms</small></div>
+  <div title="从检测到句末或提交文字，到首次向 App 发送播放请求。点击送播事件查看 App 返回的排队时长。"><label>首包送播</label><b id="play">—</b><small>ms</small></div>
+  <div title="当前 O5 会话已发送、尚未提交的音视频单元数"><label>输入积压</label><b id="backlog">—</b><small>单元</small></div>
+  <div title="本次核心进程累计。左侧为主动跳过的静音，右侧为积压超限或缺画面导致的丢弃。"><label>跳过静音 / 丢弃</label><b id="skips">—</b></div>
+  <div title="当前窗口保留的警告和错误总数"><label>警告 / 错误</label><b id="issues">0 / 0</b></div>
+  <div title="已记录的麦克风、O5 原始语音和 App 播放音频"><label>音频片段</label><b id="audio-meta">0 · 0 B</b></div>
+</section>
+
+<nav class="filters">
+  <div class="segmented" role="tablist" aria-label="视图">
+    <button id="view-timeline" aria-pressed="true">时间轴</button>
+    <button id="view-list" aria-pressed="false">事件流</button>
+  </div>
+  <label class="select-wrap"><span>频道</span><select id="lane-select" aria-label="频道筛选"></select></label>
+  <label class="select-wrap"><span>模块</span><select id="module-select" aria-label="模块筛选"><option value="">全部模块</option></select></label>
+  <input id="search" type="search" placeholder="搜索标题、输入输出、模块、任务…" aria-label="搜索事件" autocomplete="off" spellcheck="false">
+  <button id="problems" aria-pressed="false">仅异常</button>
+  <button id="fragments" aria-pressed="false" title="展开前台首个片段之后的所有输出片段">逐片段</button>
+  <div class="spacer"></div>
+  <div id="timeline-tools" class="timeline-tools">
+    <label class="select-wrap"><span>窗口</span><select id="window-select" aria-label="时间窗口">
+      <option value="15000">15 秒</option>
+      <option value="30000" selected>30 秒</option>
+      <option value="60000">1 分钟</option>
+      <option value="300000">5 分钟</option>
+      <option value="0">全部</option>
+    </select></label>
+    <button id="zoom-out" title="缩小时间轴" aria-label="缩小时间轴">−</button>
+    <button id="zoom-in" title="放大时间轴" aria-label="放大时间轴">＋</button>
+    <button id="zoom-fit">适应全部</button>
+    <button id="flow-toggle" aria-pressed="true" title="按任务解释并关联 O5、队列、后台和桌面事件">解释视图</button>
+    <button id="follow" aria-pressed="true">跟随最新 ↓</button>
+  </div>
+</nav>
+
+<main>
+  <section id="timeline-pane" class="workspace">
+    <div class="pane-bar">
+      <div class="pane-title"><strong>多通道时间轴</strong><span id="timeline-range" class="subtle"></span></div>
+      <div class="pane-tools"><button id="focus" hidden></button><span id="timeline-hint" class="subtle">拖动平移 · ⌘/Ctrl + 滚轮缩放 · 按住 ⌥ Option 隐藏提示</span></div>
+    </div>
+    <div id="timeline-empty" hidden></div>
+    <div id="timeline-hosts">
+      <div id="ruler-row"><div class="ruler-label">CHANNELS</div><div id="ruler"></div></div>
+      <div id="tracks"></div>
+    </div>
+  </section>
+
+  <section id="list-pane" class="workspace" hidden>
+    <div class="pane-bar">
+      <div class="pane-title"><strong>事件流</strong><span id="count" class="subtle"></span></div>
+      <span class="subtle">↑ ↓ 切换事件</span>
+    </div>
+    <div id="events" tabindex="0" aria-label="事件流，使用上下方向键选择事件"></div>
+    <div id="empty" hidden></div>
+  </section>
+
+  <aside class="detail-panel">
+    <div class="pane-bar">
+      <strong>事件详情</strong>
+      <div class="pane-tools"><button id="pair" hidden></button><button id="copy" disabled>复制 JSON</button></div>
+    </div>
+    <div id="detail"></div>
+  </aside>
+</main>
+
+<footer>
+  <span id="retention"></span>
+  <span id="audio-retention"></span>
+  <span id="loss"></span>
+  <span class="privacy">仅存内存 · 关闭即清除 · 导出/分享前请检查敏感内容</span>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-label">
+  <div class="viewer-bar">
+    <strong id="viewer-label"></strong><span id="viewer-count"></span>
+    <button id="viewer-prev" aria-label="上一张" title="上一张 (←)">←</button>
+    <button id="viewer-next" aria-label="下一张" title="下一张 (→)">→</button>
+    <span class="spacer"></span>
+    <button id="viewer-fit" aria-pressed="true">适应窗口</button>
+    <button id="viewer-actual" aria-pressed="false">100%</button>
+    <button id="viewer-save">保存原图…</button>
+    <button id="viewer-close" aria-label="关闭预览" title="关闭 (Esc)">✕</button>
+  </div>
+  <div id="viewer-stage"></div>
+</dialog>
+<div id="file-notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

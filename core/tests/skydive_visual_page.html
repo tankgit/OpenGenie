@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Skydive Visual Check</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    height: 8000px;
+    /* smooth vertical gradient bands: 2000 px period, so a screenshot row-mean profile tells the scroll shift.
+       No text nodes in the bands keeps the AX tree tiny. */
+    background: repeating-linear-gradient(180deg, #000 0px, #fff 1000px, #000 2000px);
+  }
+  #hud {
+    position: fixed; left: 0; top: 0; right: 0; height: 56px; z-index: 10;
+    background: #0a84ff; color: #fff; font: 600 22px/56px -apple-system, sans-serif;
+    padding-left: 16px; white-space: nowrap;
+  }
+  #b {
+    position: fixed; left: 16px; top: 70px; z-index: 10;
+    width: 220px; height: 56px; font: 700 24px -apple-system, sans-serif;
+    background: #ffcc00; color: #111; border: 3px solid #111; border-radius: 10px;
+  }
+  #inp {
+    position: fixed; left: 16px; top: 140px; z-index: 10;
+    width: 320px; height: 44px; font: 600 22px -apple-system, sans-serif;
+    background: #fff; color: #111; border: 3px solid #111; border-radius: 8px; padding: 0 10px;
+  }
+  #typed {
+    position: fixed; left: 350px; top: 140px; z-index: 10; height: 44px; line-height: 44px;
+    font: 600 22px -apple-system, sans-serif; color: #fff; background: #111; padding: 0 10px;
+  }
+</style>
+</head>
+<body>
+<div id="hud">scrollY=0</div>
+<button id="b" onclick="hit()">CLICK 0</button>
+<input id="inp" type="text" aria-label="note field" placeholder="note">
+<div id="typed">typed=</div>
+<script>
+  var n = 0;
+  function hit() { n += 1; document.getElementById('b').textContent = 'CLICK ' + n; }
+  function upd() { document.getElementById('hud').textContent = 'scrollY=' + Math.round(window.scrollY); }
+  window.addEventListener('scroll', upd);
+  window.addEventListener('resize', upd);
+  var inp = document.getElementById('inp');
+  function sync() { document.getElementById('typed').textContent = 'typed=' + inp.value; }
+  inp.addEventListener('input', sync);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { inp.dataset.entered = '1'; sync(); } });
+  upd();
+</script>
+</body>
+</html>

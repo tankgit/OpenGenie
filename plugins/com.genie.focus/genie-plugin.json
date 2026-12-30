@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "com.genie.focus",
+  "namespace": "focus",
+  "name": "专注计时",
+  "version": "1.0.0",
+  "description": "一套专注 / 番茄钟卡片：倒计时、今日清单。说「专注：25」或让 Genie 开始专注，桌面上就出现一个倒计时。",
+  "author": {
+    "name": "OpenGenie"
+  },
+  "license": "MIT",
+  "sigil": "clock",
+  "genie": ">=0.4.0",
+  "defaultEnabled": true,
+  "permissions": [
+    "tools",
+    "front",
+    "cards",
+    "settings"
+  ],
+  "contributes": {
+    "cards": [
+      {
+        "id": "focus-timer",
+        "title": "专注计时",
+        "description": "番茄钟倒计时：开始 / 暂停 / 重来，进度跟着卡片保存",
+        "sigil": "clock",
+        "file": "cards/focus-timer.json",
+        "slots": {
+          "minutes": {
+            "type": "integer",
+            "title": "分钟",
+            "default": 25,
+            "min": 1,
+            "max": 180
+          }
+        }
+      },
+      {
+        "id": "today",
+        "title": "今日清单",
+        "description": "今天要做的事：添加、勾掉、删掉，跟着卡片保存",
+        "sigil": "task",
+        "file": "cards/today.json",
+        "slots": {}
+      }
+    ],
+    "cardSets": [
+      {
+        "id": "focus-set",
+        "title": "专注套装",
+        "description": "番茄钟 + 今日清单，两张一起放到桌面（收在一个集合里）",
+        "file": "cards/presets/focus-set.json",
+        "autoShow": false
+      }
+    ],
+    "tools": [
+      {
+        "name": "focus_timer",
+        "kind": "card",
+        "card": "focus-timer",
+        "description": "在桌面上显示一个专注倒计时卡片（默认分钟数见插件设置）。用户要开始专注 / 番茄钟 / 倒计时时用它。",
+        "params": {
+          "type": "object",
+          "properties": {
+            "minutes": {
+              "type": "integer",
+              "description": "专注多少分钟（1–180）",
+              "default": "{{settings.default_minutes}}",
+              "minimum": 1,
+              "maximum": 180
+            }
+          }
+        },
+        "scopes": [
+          "brain",
+          "front"
+        ],
+        "risk": "L0",
+        "category": "专注"
+      }
+    ],
+    "front": {
+      "commands": [
+        {
+          "prefix": "专注：",
+          "tool": "focus_timer",
+          "arg": "minutes",
+          "usage": "专注：25（分钟）"
+        }
+      ]
+    },
+    "settings": [
+      {
+        "key": "default_minutes",
+        "label": "默认专注时长（分钟）",
+        "type": "int",
+        "default": 25,
+        "min": 1,
+        "max": 180,
+        "description": "说「专注：」不带分钟数时用这个"
+      }
+    ]
+  }
+}

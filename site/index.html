@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenGenie · Mac 上的全双工电脑助手</title>
+  <meta name="description" content="OpenGenie 是 Mac 上的全双工电脑助手。用语音让它找文件、操作窗口、生成桌面卡片。你可以边说边做，中途改口，随时叫停。">
+  <meta name="theme-color" content="#08080c">
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="author" content="Tank (@tankgit)">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/cua.css">
+</head>
+<body>
+  <a class="skip" href="#download">跳到下载</a>
+
+  <!-- the browser window is Genie's screen: an aura along its edges, a notch at the top -->
+  <div class="aura" aria-hidden="true"><i class="ring"></i><i class="lobe"></i></div>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <button id="genie-hit" type="button" aria-label="Genie：点一下打开输入框"></button>
+  <div id="mist" class="mist" aria-live="polite"><div class="glow"><div class="band"><i class="sheen"></i></div></div><div class="content"></div></div>
+  <div id="reticle-tag" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="OpenGenie 首页"><span class="brand-px" data-px="OPENGENIE"></span></a>
+    <div class="notch" aria-hidden="true"></div>
+    <nav class="links" aria-label="页面导航">
+      <a class="nav-cua" href="#cua">实时操作</a>
+      <a href="#connect">连接</a>
+      <a href="#duplex">全双工</a>
+      <a href="#wish">随口许愿</a>
+      <a href="#point">指哪打哪</a>
+      <a href="#hands">替你做</a>
+      <a href="#self">有个性</a>
+      <a class="nav-github" href="https://github.com/tankgit/OpenGenie" aria-label="GitHub · tankgit/OpenGenie" title="在 GitHub 查看源码" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.57.11.78-.25.78-.55v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.97.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.82 1.18 3.08 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14v3.15c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg>
+      </a>
+      <a class="nav-dl" href="#download" data-say="点这里，带我回家。"><span>下载</span><b class="ver" data-ver hidden></b></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ================================================================ hero -->
+    <section class="hero" id="hero">
+      <h1 class="sr-only">OpenGenie</h1>
+      <!-- the lockup: Genie itself is the O; the other letters are dust that pours out of it -->
+      <div class="wordmark" id="wordmark" data-say="O 就是我。" aria-hidden="true"></div>
+      <div class="hero-row">
+        <p class="lede"><a class="cua-release" href="#cua"><i></i> 1.0 新功能　实时电脑操作 CUA <span>↘</span></a>Mac 上的全双工桌面助手。你可以边说边让它找文件、排窗口、做卡片，中途改口也能接着来。</p>
+        <div class="hero-act">
+          <div class="cta-row">
+            <a class="btn primary dl-link" href="https://github.com/tankgit/OpenGenie/releases" data-say="去 GitHub 看看发布的版本吧。"><span class="btn-label">GitHub Releases ↗</span></a>
+            <a class="btn ghost" href="#cua" data-say="选个场景，听听看。"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l10 6-10 6z" fill="currentColor"/></svg>看操作演示</a>
+          </div>
+          <p class="meta" data-meta>Apple 芯片 · macOS 14+ · 由 Tank 开发</p>
+        </div>
+      </div>
+      <p class="hint"><kbd>⌥</kbd> 按住 Option，指一指页面上的任何东西</p>
+    </section>
+
+
+    <section id="cua" class="cua" aria-labelledby="cua-title">
+      <header class="cua-intro">
+        <div>
+          <div class="cua-label"><span data-px="CUA" aria-hidden="true"></span>实时电脑操作</div>
+          <h2 class="display" id="cua-title">你还在说，<br>它已经<span>动手了。</span></h2>
+        </div>
+        <p>说到“看看有几份”时，访达已经筛出了 PDF。你接着说，它接着做。窗口没摆好，它会对照画面再调一次。</p>
+      </header>
+      <div class="cua-player" data-mode="files" data-step="0">
+        <div class="cua-tabs" role="group" aria-label="选择电脑操作演示">
+          <button type="button" data-mode="files" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11h18"/></svg>边说边做</button>
+          <button type="button" data-mode="calc" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>快速操作</button>
+          <button type="button" data-mode="pop" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 6l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-6 5-6ZM6 11h4m-2-2v4m7-1h.2m2-2h.2"/></svg>实时游戏</button>
+          <button type="button" data-mode="art" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 4c1 6 2 7 8 8-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-2 8-8zM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></svg>自由绘制</button>
+        </div>
+        <div class="cua-voice">
+          <div class="cua-channel"><span>你的指令</span><span class="cua-wave" aria-hidden="true"></span></div>
+          <div class="cua-lines" role="group" aria-label="点选一句，查看对应操作"></div>
+          <button class="cua-swap" type="button" aria-pressed="false"><svg viewBox="0 0 22 22" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h16l-4-4M19 15H3l4 4"/></svg><span>插一句，左右换一下</span></button>
+        </div>
+        <div class="cua-demo">
+          <div class="cua-desktop">
+            <div class="cua-menu" aria-hidden="true"><strong>访达</strong><span>文件　 编辑　 显示　 前往</span><time>周二　10:24</time></div>
+            <div class="cua-notch"></div>
+            <div class="cua-layer" data-layer="files" aria-hidden="true">
+              <div class="cua-window cua-finder">
+                <div class="cua-sidebar"><i class="cua-dots"></i><b>个人收藏</b><span>◷　最近使用</span><span>▢　桌面</span><span>⇩　下载</span><span>▤　文稿</span></div>
+                <div class="cua-directory">
+                  <div class="cua-toolbar"><span>‹　›</span><b>最近使用</b><em>⌕　PDF</em></div>
+                  <div class="cua-row"><span>名称</span><span>修改日期 ↓</span></div>
+                  <div class="cua-row cua-pdf"><i></i>雪山手记.pdf<span>今天 10:16</span></div>
+                  <div class="cua-row cua-pdf"><i></i>海岸图志.pdf<span>今天 09:45</span></div>
+                  <div class="cua-row cua-other"><i></i>旅行照片<span>昨天 20:12</span></div>
+                  <div class="cua-row cua-pdf"><i></i>路线草图.pdf<span>周一 14:29</span></div>
+                  <div class="cua-row cua-other"><i></i>行程表.csv<span>周日 11:02</span></div>
+                  <div class="cua-row cua-pdf"><i></i>装备清单.pdf<span>周五 16:51</span></div>
+                </div>
+              </div>
+              <div class="cua-window cua-book cua-alpine">
+                <div class="cua-bookbar"><i class="cua-dots"></i>雪山手记.pdf</div>
+                <div class="cua-cover"><small>FIELD NOTES　 /　 01</small><strong>雪山手记</strong><span>Above the snowline</span><b>01</b></div>
+              </div>
+              <div class="cua-window cua-book cua-coast">
+                <div class="cua-bookbar"><i class="cua-dots"></i>海岸图志.pdf</div>
+                <div class="cua-cover"><small>FIELD NOTES　 /　 02</small><strong>海岸图志</strong><span>Where the tide turns</span><b>02</b></div>
+              </div>
+              <div class="cua-report cua-window">
+                <strong>下载里的 PDF</strong><small>共 4 份</small>
+                <span>雪山手记</span><span>36 页</span><span>8.4 MB</span>
+                <span>海岸图志</span><span>24 页</span><span>6.1 MB</span>
+                <span>路线草图</span><span>2 页</span><span>1.2 MB</span>
+                <span>装备清单</span><span>3 页</span><span>0.5 MB</span>
+              </div>
+              <div class="cua-music cua-window"><b>♫</b> QQ 音乐 <span>◀　▶　▶▶</span></div>
+            </div>
+            <div class="cua-layer" data-layer="calc" aria-hidden="true" hidden>
+              <div class="cua-calculator cua-window"><i class="cua-dots"></i><small></small><strong>0</strong><div></div></div>
+              <div class="cua-batch"><small>一次规划 · 连按 9 键</small><strong></strong><div></div><span></span></div>
+            </div>
+            <div class="cua-layer" data-layer="pop" hidden>
+              <div class="cua-field"><i></i><i></i><i></i></div>
+              <div class="cua-score"></div>
+              <div class="cua-targets"></div>
+              <canvas aria-hidden="true"></canvas>
+              <div class="cua-win">全部命中！</div>
+            </div>
+            <div class="cua-layer" data-layer="art" aria-hidden="true" hidden>
+              <div class="cua-window cua-art"><strong>星光蝴蝶</strong><canvas></canvas><small>GENIE　 /　 01</small></div>
+            </div>
+            <svg class="cua-cursor" viewBox="0 0 21 26" aria-hidden="true"><path fill="white" stroke="#14162b" stroke-linejoin="round" stroke-width="1.5" d="M2 2v20l5-5 4 8 4-2-4-8h8z"/></svg>
+            <canvas class="cua-orb" width="128" height="128"></canvas>
+          </div>
+          <div class="cua-feedback"><span class="cua-lamp"></span><span class="cua-status" role="status">正在听指令</span><span class="cua-counter"></span></div>
+        </div>
+        <div class="cua-controls">
+          <button class="cua-play" type="button" aria-label="播放演示"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 3l12 7-12 7z"/></svg></button>
+          <button class="cua-audio" type="button" aria-pressed="false" aria-label="播放示例语音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="cua-off" d="m16 10 5 5m0-5-5 5"/><path class="cua-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>听指令</span></button>
+          <div class="cua-ruler" aria-hidden="true"><span>语音</span><span>操作</span></div>
+          <div class="cua-rails">
+            <div class="cua-speech-track"></div><div class="cua-action-track"></div>
+            <input class="cua-seek" type="range" min="0" max="12000" step="10" value="0" aria-label="演示进度">
+          </div>
+          <time class="cua-time"></time>
+          <button class="cua-reset" type="button" aria-label="重新演示"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v5h5M3.4 8a7 7 0 1 1 .6 6"/></svg></button>
+        </div>
+      </div>
+      <p class="cua-note">交互模拟 · 示例语音由 AI 合成，无需麦克风。点选任意一句跳转，按 <kbd>Esc</kbd> 暂停。</p>
+    </section>
+
+    <!-- ================================================================ features: one scripted scene each (assets/js/scenes.js) -->
+    <section class="feat" id="connect" data-scene="connect">
+      <div class="feat-copy">
+        <span class="feat-num" data-px="01" aria-hidden="true"></span>
+        <h2 class="display s2">把你所有的<br>Agent 连起来。</h2>
+        <p class="lede2">Claude Code、脚本、CI、定时任务、智能家居，任何程序都能接上 Genie：干完活告诉你，要你拍板时当面问你，你的回答原路传回去。本机一个端口，HTTP、SSE、WebSocket 和 MCP 都行。</p>
+        <ol class="beats"><li>别的 Agent 在干活</li><li>干完了，Genie 替它告诉你</li><li>要拍板的事当面问你，回答原路传回</li><li>任何触发器：CI、定时任务、门铃</li></ol>
+        <p class="feat-foot">设置 › 连接（⌘8）里新建一个连接器，复制一行命令给 Claude Code，就接好了。</p>
+        <button class="replay2" type="button">重新演示</button>
+      </div>
+      <figure class="scene" data-scene="connect" aria-label="把你所有的Agent 连起来。的模拟演示">
+        <div class="desk"><div class="wall"></div></div>
+      </figure>
+    </section>
+    <section class="feat flip" id="duplex" data-scene="duplex">
+      <div class="feat-copy">
+        <span class="feat-num" data-px="02" aria-hidden="true"></span>
+        <h2 class="display s2">边听边说，<br>边看边做。</h2>
+        <p class="lede2">全双工语音：它说话时你随时可以插话，它立刻停下听你的。它看得见你的屏幕，也能伸手去改。不用切窗口，不用等它说完，像旁边坐着一个人。</p>
+        <ol class="beats"><li>你开口，它在听</li><li>它看懂你屏幕上的东西</li><li>它开口回答</li><li>你随时插话，它立刻停下</li><li>它伸手把事做了</li></ol>
+        <p class="feat-foot">实时语音目前仅适配面壁智能的 MiniCPM-o 5.5。打字操作电脑只需配置后台模型。</p>
+        <button class="replay2" type="button">重新演示</button>
+      </div>
+      <figure class="scene" data-scene="duplex" aria-label="边听边说，边看边做。的模拟演示">
+        <div class="desk"><div class="wall"></div></div>
+      </figure>
+    </section>
+    <section class="feat" id="wish" data-scene="wish">
+      <div class="feat-copy">
+        <span class="feat-num" data-px="03" aria-hidden="true"></span>
+        <h2 class="display s2">想要什么，<br>当场写给你。</h2>
+        <p class="lede2">说一句，大脑就当场写出一个原生的桌面卡片：番茄钟、数据看板、一个小工具、一段庆祝动画。像素先排出轮廓，再熔成玻璃；不用了，它就缩回屏幕边缘。</p>
+        <ol class="beats"><li>一句话，一个桌面小组件</li><li>一句话，一张数据看板</li><li>一句话，一段全屏动画</li></ol>
+        <p class="feat-foot">卡片能交互：清单、输入框、按钮，还能访问你本机的服务。</p>
+        <button class="replay2" type="button">重新演示</button>
+      </div>
+      <figure class="scene" data-scene="wish" aria-label="想要什么，当场写给你。的模拟演示">
+        <div class="desk"><div class="wall"></div></div>
+      </figure>
+    </section>
+    <section class="feat flip" id="point" data-scene="point">
+      <div class="feat-copy">
+        <span class="feat-num" data-px="04" aria-hidden="true"></span>
+        <h2 class="display s2">指哪，<br>问哪。</h2>
+        <p class="lede2">按住 ⌥，指针下的窗口、表格的一行、一封邮件就被像素框住；再按 ⇧ 可以一次指好几个，自动编号。然后直接问：“1 为什么掉了？”</p>
+        <ol class="beats"><li>按住 ⌥，指到哪框到哪</li><li>加按 ⇧，编号追加</li><li>指着问，不用描述是哪个</li><li>它就着你指的东西回答</li></ol>
+        <p class="keyhint"><kbd>⌥</kbd><kbd>⇧</kbd></p><p class="feat-foot">这一页也能指：按住 ⌥，把指针移到页面上的任何东西上。</p>
+        <button class="replay2" type="button">重新演示</button>
+      </div>
+      <figure class="scene" data-scene="point" aria-label="指哪，问哪。的模拟演示">
+        <div class="desk"><div class="wall"></div></div>
+      </figure>
+    </section>
+    <section class="feat" id="hands" data-scene="hands">
+      <div class="feat-copy">
+        <span class="feat-num" data-px="05" aria-hidden="true"></span>
+        <h2 class="display s2">不想做的，<br>它替你做。<br>不会做的，<br>它教你做。</h2>
+        <p class="lede2">它能操作你的电脑：点、打字、拖拽、整理窗口。动手之前，幽灵手先亮出来，留出叫停的时间；有后果的事一定先问你。想自己学，它就只指给你看、不替你点。</p>
+        <ol class="beats"><li>替你做：一句话，窗口排好</li><li>教你做：指给你看，告诉你快捷键</li><li>要不要它来，由你决定</li></ol>
+        <p class="feat-foot">你一动鼠标或键盘，它就停。按 Esc 或说一声“停”，所有动作立刻收手。</p>
+        <button class="replay2" type="button">重新演示</button>
+      </div>
+      <figure class="scene" data-scene="hands" aria-label="不想做的，它替你做。不会做的，它教你做。的模拟演示">
+        <div class="desk"><div class="wall"></div></div>
+      </figure>
+    </section>
+    <section class="feat flip" id="self" data-scene="self">
+      <div class="feat-copy">
+        <span class="feat-num" data-px="06" aria-hidden="true"></span>
+        <h2 class="display s2">越用，<br>越懂你。</h2>
+        <p class="lede2">它会记住你说过的事，在对的时候用上。名字、人设、话量、行为约定、提示词，全部由你来定；说一句“改记忆”“忘掉这个”就能纠正它。模型也是你自己接的。</p>
+        <ol class="beats"><li>你说一句，它记下</li><li>之后在对的时候用上</li><li>名字、话量、约定都由你定</li><li>说一句就能纠正它的记忆</li></ol>
+        <p class="feat-foot">记忆、约定、提示词都存在你自己的 Mac 上。</p>
+        <button class="replay2" type="button">重新演示</button>
+      </div>
+      <figure class="scene" data-scene="self" aria-label="越用，越懂你。的模拟演示">
+        <div class="desk"><div class="wall"></div></div>
+      </figure>
+    </section>
+
+    <!-- ================================================================ four kinds of matter -->
+    <section class="matter" id="matter">
+      <header class="sec-head">
+        <h2 class="display s2">它没有窗口。</h2>
+        <p>上面的一切，都只用四种材质画出来：光、砂、烟、琉璃。柔的表达状态：我在、我在听、我在想；刚的负责指向：这个、那里、这一步。</p>
+      </header>
+
+      <div class="collage">
+        <article class="mat aura-m" data-say="这是我的呼吸。你说话时，光会从底边升起。">
+          <span class="glyph" aria-hidden="true">光</span>
+          <div class="mat-text">
+            <h3>灯晕</h3>
+            <p>屏幕边缘一圈克制的光，是它的呼吸、情绪和注意力。你说话，光从底边升起；它在想，一颗紫色彗星绕屏而行。</p>
+            <div class="seg" role="radiogroup" aria-label="灯晕状态">
+              <button role="radio" aria-checked="true" data-aura="calm">安静</button>
+              <button role="radio" aria-checked="false" data-aura="listen">你在说</button>
+              <button role="radio" aria-checked="false" data-aura="talk">它在说</button>
+              <button role="radio" aria-checked="false" data-aura="think">它在想</button>
+            </div>
+          </div>
+          <div class="screen" id="aura-screen">
+            <div class="screen-glow"><i class="edge"></i><i class="lobe2"></i><i class="comet"></i></div>
+            <div class="screen-ui" aria-hidden="true">
+              <span class="w w1"></span><span class="w w2"></span><span class="w w3"></span>
+            </div>
+            <div class="screen-notch" aria-hidden="true"></div>
+            <canvas class="mini-orb" aria-hidden="true"></canvas>
+          </div>
+        </article>
+
+        <article class="mat dust-m" data-say="需要指给你看的时候，我就变成像素。">
+          <span class="glyph" aria-hidden="true">砂</span>
+          <div class="mat-text">
+            <h3>灵砂</h3>
+            <p>发光的像素组成它的身体，也组成取景框、箭头、下划线和键帽。需要精确指向的时候，永远用像素。</p>
+          </div>
+          <div class="doc" id="dust-doc">
+            <div class="doc-bar"><i></i><i></i><i></i><span>Q3 经营简报</span><b class="plus" data-t="plus">+</b></div>
+            <div class="doc-body">
+              <div class="kpis">
+                <div data-t="kpi"><small>营收</small><strong>128 万</strong></div>
+                <div><small>新客户</small><strong>342</strong></div>
+                <div><small>退货率</small><strong>2.1%</strong></div>
+              </div>
+              <ul class="rows" data-t="rows">
+                <li data-t="row"><span>华东</span><i style="--w:.92"></i><em>48.6</em></li>
+                <li><span>华南</span><i style="--w:.6"></i><em>31.2</em></li>
+                <li><span>华北</span><i style="--w:.52"></i><em>27.5</em></li>
+                <li><span>西部</span><i style="--w:.4"></i><em>20.7</em></li>
+              </ul>
+            </div>
+            <canvas class="dust-cv" aria-hidden="true"></canvas>
+            <p class="dust-name" aria-live="off">取景框</p>
+          </div>
+        </article>
+
+        <article class="mat mist-m" data-say="字幕贴着字走，说完就散。">
+          <span class="glyph" aria-hidden="true">烟</span>
+          <div class="mat-text">
+            <h3>烟语</h3>
+            <p>字幕贴着文字流动，几乎不透明，下面再乱也看得清。一句话说完就蒸散，不留聊天记录。</p>
+          </div>
+          <div class="busy" aria-hidden="true">
+            <pre>let total = rows.reduce((s, r) =&gt; s + r.revenue, 0)
+// 华东区贡献最大，占全季营收 38%
+const growth = (q3 - q2) / q2   // 0.21
+for (const region of regions) {
+  chart.bar(region.name, region.revenue)
+  if (region.revenue &gt; 40) highlight(region)
+}
+export const summary = { total, growth, top: '华东' }
+const churn = returns / orders  // 0.021
+// 新客户 342 人，比上季多 12%
+await card.render({ title: '季度销售', blocks })
+const q4 = forecast(history, { months: 3 })
+console.log('Q4 目标：营收 150 万，新增客户 400')</pre>
+            <div class="mist demo-mist" id="mist-demo"><div class="glow"><div class="band"><i class="sheen"></i></div></div><div class="content"></div></div>
+          </div>
+        </article>
+
+        <article class="mat glass-m" data-say="结论放第一行，要你做的选择放在字幕下面。">
+          <span class="glyph" aria-hidden="true">璃</span>
+          <div class="mat-text">
+            <h3>琉璃卡</h3>
+            <p>大脑的结果凝成毛玻璃卡片。像素先排出轮廓，再熔成玻璃；结论放在第一行，要你做的选择放在字幕下方。</p>
+          </div>
+          <div class="glass-stage" id="glass-stage">
+            <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+            <div class="gcard" id="gcard">
+              <div class="gc-head"><span class="gc-mark" data-px="▪"></span><b>季度销售</b><small>2 秒前</small></div>
+              <div class="gc-num"><strong>128 万</strong><em>▲ 21%</em></div>
+              <div class="gc-bars"><i style="--h:.45"></i><i style="--h:.58"></i><i style="--h:.5"></i><i style="--h:.72"></i><i style="--h:.66"></i><i style="--h:.92"></i></div>
+              <p class="gc-src">来源 Q3.xlsx</p>
+            </div>
+            <div class="gchips"><span class="chip primary"><b>1</b>插入到文档</span><span class="chip"><b>2</b>复制</span></div>
+            <canvas class="glass-cv" aria-hidden="true"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ it is alive (frost: ink-mode pixels) -->
+    <section class="alive frost" id="alive">
+      <header class="sec-head">
+        <h2 class="display s2">它是活的。</h2>
+        <p>51 颗像素，一双镂空的眼睛，没有嘴。它会眨眼，会看你的指针，在对的时候做对的小动作。把指针放到任何一只上面试试。</p>
+      </header>
+      <ul class="faces" id="faces">
+        <li data-face="idle"><canvas></canvas><b>待机</b><span>呼吸、眨眼，看着你的指针</span></li>
+        <li data-face="listen"><canvas></canvas><b>在听</b><span>眼睛睁大，耳环随你的音量起伏</span></li>
+        <li data-face="talk"><canvas></canvas><b>在说</b><span>两侧的声波跟着它的语音跳</span></li>
+        <li data-face="think"><canvas></canvas><b>在想</b><span>先点头说收到，再抬眼张望</span></li>
+        <li data-face="work"><canvas></canvas><b>动手</b><span>豆豆眼，盯着自己的幽灵手</span></li>
+        <li data-face="confirm"><canvas></canvas><b>等你点头</b><span>歪着头，等你说要不要</span></li>
+        <li data-face="happy"><canvas></canvas><b>完成</b><span>跳一下，落地时压扁回弹</span></li>
+        <li data-face="shake"><canvas></canvas><b>失败</b><span>摇摇头，有点委屈</span></li>
+        <li data-face="oops"><canvas></canvas><b>被叫停</b><span>缩一下，眼睛挤成 &gt; &lt;</span></li>
+        <li data-face="sleep"><canvas></canvas><b>睡着</b><span>90 秒没动静，就打个盹</span></li>
+        <li data-face="blind"><canvas></canvas><b>看不见</b><span>没开屏幕录制，眼睛变成 × ×</span></li>
+        <li data-face="dizzy"><canvas></canvas><b>晕了</b><span>连着戳它五下</span></li>
+      </ul>
+    </section>
+
+    <!-- ================================================================ download -->
+    <section class="download" id="download">
+      <div class="dl-grid">
+        <div class="dl-main">
+          <h2 class="display s1">请它<span class="dock" id="dock-cta" aria-hidden="true"></span><br>住进来。</h2>
+        </div>
+        <div class="dl-card" id="dl-card" data-state="loading">
+          <div class="dl-top">
+            <div><b class="dl-name">OpenGenie for macOS</b><span class="dl-ver" data-ver hidden></span></div>
+            <span class="dl-date" data-date></span>
+          </div>
+          <a class="btn primary big dl-link" id="dl-btn" href="https://github.com/tankgit/OpenGenie/releases" data-say="这就是我的家门钥匙。">
+            <span class="btn-label">查看 GitHub Releases ↗</span><span class="dl-size" data-size></span>
+          </a>
+          <p class="dl-req">需要 macOS 14 或更高版本，Apple 芯片（M1 及以后）。安装包里不带任何模型账号和 Key，用之前在设置里接上你自己的。</p>
+          <details class="notes-box" hidden><summary>本版更新说明</summary><p class="dl-notes" data-notes></p></details>
+          <p class="dl-sha" hidden><span>SHA-256</span><code data-sha></code><button type="button" class="copy" data-copy>复制</button></p>
+          <p class="dl-err" role="status"></p>
+          <ol class="steps">
+            <li><b>拖进“应用程序”</b>打开下载的 dmg，把 OpenGenie 拖进去。</li>
+            <li><b>给它眼睛、耳朵和手</b>第一次打开时按提示允许麦克风、屏幕录制和辅助功能，也可以在 系统设置 › 隐私与安全性 里打开。</li>
+            <li><b>接上大脑</b>右键光球，打开“设置…”，在“想与做”里选择 Anthropic Messages、OpenAI Responses 或 Chat Completions。电脑操作需要流式工具调用，使用截图时还需要图像输入。之后点一下光球，就能打字让它做事。</li>
+            <li><b>让它开口（可选）</b>实时语音目前仅适配面壁智能的 MiniCPM-o 5.5。在“听与说”里填写实时 WebSocket 地址和所需密钥，然后测试连接。ASR 可选。<a href="https://github.com/tankgit/OpenGenie/blob/main/docs/Setup.md">配置模型 ↗</a>　<a href="https://github.com/tankgit/OpenGenie/blob/main/docs/demos/guide.md">查看设置指南 ↗</a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <canvas class="foot-orb" aria-hidden="true"></canvas>
+    <p>OpenGenie · Mac 上的全双工电脑助手</p>
+    <p class="dim">由 <a href="https://github.com/tankgit">Tank · @tankgit</a> 个人开发　·　<a href="https://github.com/tankgit/OpenGenie">GitHub 源码 ↗</a>　·　<a href="https://github.com/tankgit/OpenGenie/blob/main/LICENSE">MIT 许可</a></p>
+  </footer>
+
+  <script src="assets/js/genie.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/scenes.js"></script>
+  <script src="assets/js/cua.js"></script>
+</body>
+</html>

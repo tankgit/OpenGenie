@@ -1,0 +1,14 @@
+{
+  "kind": "panel",
+  "title": "今日清单",
+  "sigil": "task",
+  "dock": "stay",
+  "chips": false,
+  "blocks": [
+    {
+      "type": "canvas",
+      "html": "<div class=\"td\"><form id=\"td-f\"><input id=\"td-i\" placeholder=\"今天要做的事，回车添加\" autocomplete=\"off\"></form><ul id=\"td-l\"></ul><div id=\"td-e\" class=\"td-e\"></div></div>\n<style>\n.td{padding:2px 0}\n#td-i{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:6px 9px;border-radius:8px;border:1px solid rgba(127,127,127,.3);background:rgba(127,127,127,.08);color:inherit;outline:none}\n#td-l{list-style:none;margin:8px 0 0;padding:0}\n#td-l li{display:flex;align-items:center;gap:8px;padding:4px 2px;font-size:13px}\n#td-l li.done span{text-decoration:line-through;opacity:.5}\n#td-l li button{margin-left:auto;border:0;background:none;color:inherit;opacity:.4;cursor:pointer}\n.td-e{font-size:12px;opacity:.55;padding:6px 2px}\n</style>\n<script>\n(function () {\n  var S = Genie.store, l = document.getElementById('td-l'), e = document.getElementById('td-e'), f = document.getElementById('td-f'), i = document.getElementById('td-i');\n  function items() { return S.get('items', []); }\n  function save(x) { S.set('items', x); paint(); }\n  function paint() {\n    var x = items(); l.innerHTML = '';\n    x.forEach(function (it, n) {\n      var li = document.createElement('li'); if (it.done) li.className = 'done';\n      var c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!it.done;\n      c.onchange = function () { var y = items(); y[n].done = c.checked; save(y); };\n      var sp = document.createElement('span'); sp.textContent = it.text;\n      var del = document.createElement('button'); del.textContent = '✕'; del.title = '删掉';\n      del.onclick = function () { var y = items(); y.splice(n, 1); save(y); };\n      li.appendChild(c); li.appendChild(sp); li.appendChild(del); l.appendChild(li);\n    });\n    var left = x.filter(function (it) { return !it.done; }).length;\n    e.textContent = x.length ? (left ? '还剩 ' + left + ' 件' : '都做完了 ✓') : '还没有事项';\n  }\n  f.onsubmit = function (ev) { ev.preventDefault(); var v = i.value.trim(); if (!v) return; var y = items(); y.push({ text: v.slice(0, 120), done: false }); i.value = ''; save(y); };\n  paint();\n})();\n</script>",
+      "height": 200
+    }
+  ]
+}

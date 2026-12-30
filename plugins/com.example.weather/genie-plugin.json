@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "com.example.weather",
+  "namespace": "weather",
+  "name": "天气助手（示例）",
+  "version": "1.0.0",
+  "description": "示例插件：查询天气、显示天气卡片，并支持说「天气：北京」直接问。演示工具、卡片模板、语音命令、技能、提示词、约定和设置。",
+  "author": {
+    "name": "OpenGenie",
+    "homepage": "https://example.com/weather"
+  },
+  "license": "MIT",
+  "sigil": "spark",
+  "genie": ">=0.4.0",
+  "permissions": [
+    "tools",
+    "front",
+    "skills",
+    "prompts:append",
+    "cards",
+    "settings",
+    "network:api.weather.example"
+  ],
+  "contributes": {
+    "tools": [
+      {
+        "name": "weather_now",
+        "description": "查询某个城市现在的天气（温度、天气、风速）。用户问天气时用它；不写城市就查设置里的默认城市。",
+        "kind": "http",
+        "url": "https://api.weather.example/v1/now?city={{city}}&unit={{unit}}",
+        "method": "GET",
+        "params": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string",
+              "description": "城市名，如 北京",
+              "default": "{{settings.default_city}}"
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "celsius",
+                "fahrenheit"
+              ],
+              "default": "{{settings.unit}}"
+            }
+          }
+        },
+        "scopes": [
+          "brain",
+          "front"
+        ],
+        "risk": "L0",
+        "category": "天气",
+        "timeout": 15
+      },
+      {
+        "name": "weather_show",
+        "description": "在桌面上显示一张天气卡片（城市 + 未来几天概览，带刷新按钮）。用户要看天气卡片时用它。",
+        "kind": "card",
+        "card": "weather-panel",
+        "params": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string",
+              "description": "城市名",
+              "default": "{{settings.default_city}}"
+            },
+            "days": {
+              "type": "integer",
+              "description": "天数 1–7",
+              "default": 3
+            }
+          }
+        },
+        "scopes": [
+          "brain"
+        ],
+        "risk": "L0",
+        "category": "天气"
+      }
+    ],
+    "front": {
+      "commands": [
+        {
+          "prefix": "天气：",
+          "tool": "weather_now",
+          "arg": "city",
+          "usage": "天气：城市"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "name": "forecast",
+        "path": "skills/forecast",
+        "scope": "brain"
+      }
+    ],
+    "prompts": {
+      "append": [
+        {
+          "target": "front_task",
+          "text": "用户说「天气：城市」或问天气时，用天气工具查，不要猜。"
+        },
+        {
+          "target": "brain_system",
+          "file": "prompts/brain_weather.md"
+        }
+      ],
+      "rules": [
+        "报天气时说明数据来自天气插件，并给出城市和更新时间。"
+      ]
+    },
+    "settings": [
+      {
+        "key": "unit",
+        "label": "温度单位",
+        "type": "choice",
+        "choices": [
+          [
+            "celsius",
+            "摄氏度"
+          ],
+          [
+            "fahrenheit",
+            "华氏度"
+          ]
+        ],
+        "default": "celsius"
+      },
+      {
+        "key": "default_city",
+        "label": "默认城市",
+        "type": "string",
+        "default": "北京",
+        "description": "说「天气：」不带城市时查这里"
+      }
+    ],
+    "cards": [
+      {
+        "id": "weather-panel",
+        "title": "天气",
+        "description": "某个城市的天气概览，带刷新按钮",
+        "sigil": "spark",
+        "file": "cards/weather-panel.json",
+        "slots": {
+          "city": {
+            "type": "string",
+            "title": "城市",
+            "required": true
+          },
+          "days": {
+            "type": "integer",
+            "title": "天数",
+            "default": 3,
+            "min": 1,
+            "max": 7
+          }
+        }
+      }
+    ]
+  }
+}

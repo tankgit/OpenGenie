@@ -1,0 +1,4 @@
+module AudioGuard {
+    header "AudioGuard.h"
+    export *
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "glimpse",
+  "title": "专注 {{$minutes}} 分钟",
+  "sigil": "clock",
+  "dock": "stay",
+  "chips": false,
+  "blocks": [
+    {
+      "type": "canvas",
+      "html": "<div class=\"fx\"><div id=\"fx-t\" class=\"fx-t\">00:00</div><div id=\"fx-s\" class=\"fx-s\"></div>\n<div class=\"fx-b\"><button id=\"fx-go\">开始</button><button id=\"fx-rs\">重来</button></div></div>\n<style>\n.fx{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 4px}\n.fx-t{font:600 44px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px}\n.fx-s{font-size:12px;opacity:.65;min-height:14px}\n.fx-b{display:flex;gap:8px}\n.fx-b button{font:inherit;font-size:13px;padding:5px 16px;border-radius:9px;border:1px solid rgba(127,127,127,.35);background:rgba(127,127,127,.12);color:inherit;cursor:pointer}\n.fx-b button.on{background:var(--ion,#7C8CFF);border-color:transparent;color:#111}\n</style>\n<script>\n(function () {\n  var MIN = Number(\"{{$minutes}}\") || 25, FULL = MIN * 60000, S = Genie.store;\n  var t = document.getElementById('fx-t'), s = document.getElementById('fx-s'), go = document.getElementById('fx-go'), rs = document.getElementById('fx-rs');\n  if (S.get('full', 0) !== FULL) { S.set('full', FULL); S.set('end', 0); S.set('rest', FULL); }\n  function left() { var end = S.get('end', 0); return end ? Math.max(0, end - Date.now()) : S.get('rest', FULL); }\n  function fmt(ms) { var x = Math.ceil(ms / 1000), m = Math.floor(x / 60), r = x % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }\n  function paint() {\n    var l = left(), run = !!S.get('end', 0);\n    if (run && l <= 0) { S.set('end', 0); S.set('rest', FULL); S.set('done', S.get('done', 0) + 1); run = false; l = FULL; s.textContent = '时间到 ✓ 休息一下'; }\n    t.textContent = fmt(l);\n    go.textContent = run ? '暂停' : (l < FULL ? '继续' : '开始');\n    go.classList.toggle('on', run);\n    if (run) s.textContent = '专注中…';\n    else if (s.textContent === '专注中…') s.textContent = '';\n    if (!s.textContent && S.get('done', 0)) s.textContent = '今天完成 ' + S.get('done', 0) + ' 个番茄';\n  }\n  go.onclick = function () { if (S.get('end', 0)) { S.set('rest', left()); S.set('end', 0); } else { S.set('end', Date.now() + left()); } paint(); };\n  rs.onclick = function () { S.set('end', 0); S.set('rest', FULL); s.textContent = ''; paint(); };\n  setInterval(paint, 500);\n  paint();\n})();\n</script>",
+      "height": 132
+    }
+  ]
+}

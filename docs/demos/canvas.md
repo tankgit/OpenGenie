@@ -1,4 +1,4 @@
-[← 返回演示首页](../../README.md)　·　[下一段　桌面卡片 →](cards.md)
+[← 返回演示首页](../../README.zh-CN.md#演示) · [English](en/canvas.md)　·　[下一段　桌面卡片 →](cards.md)
 
 # 桌面即画布　00:12
 

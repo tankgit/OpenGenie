@@ -1,0 +1,79 @@
+1
+00:00:03,910 --> 00:00:06,530
+Start in Settings, under Senses (感官).
+
+2
+00:00:06,600 --> 00:00:08,860
+Turn off Listen to pause the microphone.
+
+3
+00:00:08,960 --> 00:00:11,210
+For captions only, turn off Speak.
+
+4
+00:00:11,420 --> 00:00:13,550
+Choose Brief for just the result.
+
+5
+00:00:13,650 --> 00:00:16,120
+Drag the edge right to select Moderate.
+
+6
+00:00:16,440 --> 00:00:19,890
+Under 分寸, choose when Genie should ask first.
+
+7
+00:00:20,170 --> 00:00:23,610
+Describe your preferred tone, language and reply length.
+
+8
+00:00:23,910 --> 00:00:27,340
+Choose what to remember, or turn off automatic memory.
+
+9
+00:00:27,680 --> 00:00:30,180
+Pick one of seven colors for the orb and its buttons.
+
+10
+00:00:30,310 --> 00:00:32,460
+The caption background can follow your system theme.
+
+11
+00:00:32,630 --> 00:00:35,320
+Preview an idle gesture under 试一下.
+
+12
+00:00:35,460 --> 00:00:38,590
+Try a coffee break or some bubbles.
+
+13
+00:00:38,930 --> 00:00:42,390
+Open Cards to bring saved cards back to the desktop.
+
+14
+00:00:42,540 --> 00:00:44,920
+Click the pin to keep a card on screen.
+
+15
+00:00:45,160 --> 00:00:48,610
+Save to the library to search text in images and PDFs.
+
+16
+00:00:48,910 --> 00:00:52,360
+Filter tools by category and toggle each one.
+
+17
+00:00:52,680 --> 00:00:56,110
+Enable System Monitor or the Focus Timer in Plugins.
+
+18
+00:00:56,420 --> 00:00:59,240
+For finer control, edit the prompts.
+
+19
+00:00:59,540 --> 00:01:01,800
+You can also chat with Genie in Feishu.
+
+20
+00:01:01,960 --> 00:01:04,240
+Or connect Claude Code and Codex.

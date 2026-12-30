@@ -1,4 +1,4 @@
-[← 返回演示首页](../../README.md)　·　[下一段　指着屏幕追问 →](point.md)
+[← 返回演示首页](../../README.zh-CN.md#演示) · [English](en/research.md)　·　[下一段　指着屏幕追问 →](point.md)
 
 # 跨应用调研　01:18
 

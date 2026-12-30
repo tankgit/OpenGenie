@@ -1,4 +1,4 @@
-[← 返回演示首页](../../README.md)　·　[下一段　表情与动作 →](expressions.md)
+[← 返回演示首页](../../README.zh-CN.md#演示) · [English](en/connector.md)　·　[下一段　表情与动作 →](expressions.md)
 
 # 连接其他 AI 与服务　00:12
 

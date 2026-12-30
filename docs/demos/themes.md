@@ -1,4 +1,4 @@
-[← 返回演示首页](../../README.md)　·　[下一段　设置指南 →](guide.md)
+[← 返回演示首页](../../README.zh-CN.md#演示) · [English](en/themes.md)　·　[下一段　设置指南 →](guide.md)
 
 # 个性配色　00:12
 

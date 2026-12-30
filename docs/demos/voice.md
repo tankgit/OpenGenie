@@ -1,4 +1,4 @@
-[← 返回演示首页](../../README.md)　·　[下一段　跨应用调研 →](research.md)
+[← 返回演示首页](../../README.zh-CN.md#演示) · [English](en/voice.md)　·　[下一段　跨应用调研 →](research.md)
 
 # 边说边做　00:46
 
